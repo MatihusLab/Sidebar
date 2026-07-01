@@ -1,0 +1,44 @@
+<aside class="sidebar" [class.sidebar-collapsed]="!sidebarOpen()">
+
+  <div class="sidebar-content">
+
+    <div class="sidebar-header">
+
+      <div class="sidebar-logo-wrap">
+        <img
+          src="assets/img/svg/logo21.svg"
+          alt="Logo"
+          class="sidebar-logo">
+      </div>
+
+      <button
+        type="button"
+        class="sidebar-toggle"
+        (click)="toggleSidebar()"
+        [attr.aria-label]="sidebarOpen() ? 'Cerrar menú' : 'Abrir menú'">
+        <img
+          src="assets/img/svg/panel-left.svg"
+          alt=""
+          class="toggle-icon">
+      </button>
+
+    </div>
+
+    <ul class="sidebar-menu">
+
+      @for (item of menuItems; track item.route) {
+        <li class="sidebar-item">
+          <a class="sidebar-link" [routerLink]="item.route" routerLinkActive="active">
+            <span class="sidebar-icon-wrap">
+              <img [src]="item.icon" alt="" class="sidebar-icon">
+            </span>
+            <span class="sidebar-text">{{ item.label }}</span>
+          </a>
+        </li>
+      }
+
+    </ul>
+
+  </div>
+
+</aside>

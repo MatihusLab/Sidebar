@@ -1,0 +1,223 @@
+/* =========================
+   VARIABLES
+========================= */
+.sidebar {
+  --sb-width-open: 220px;
+  --sb-width-closed: 76px;
+  --sb-bg: #0A0E1A;
+  --sb-text: #cbd5e1;
+  --sb-text-muted: #9ca3af;
+  --sb-hover: rgba(255, 255, 255, 0.06);
+  --sb-active: #2563eb;
+  --sb-transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================
+   SIDEBAR BASE
+========================= */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  height: 100vh;
+  width: var(--sb-width-open);
+  background: var(--sb-bg);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+
+  transition: width 0.35s var(--sb-transition);
+}
+
+.sidebar.sidebar-collapsed {
+  width: var(--sb-width-closed);
+}
+
+/* =========================
+   CONTENIDO
+========================= */
+.sidebar-content {
+  height: 100%;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-content::-webkit-scrollbar { width: 6px; }
+.sidebar-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+/* =========================
+   HEADER
+========================= */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  min-height: 56px;
+  padding: 0 4px;
+  margin-bottom: 24px;
+}
+
+/* el logo NUNCA cambia opacidad/transform: queda estable siempre */
+.sidebar-logo-wrap {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.sidebar-logo {
+  height: 32px;
+  flex-shrink: 0;
+}
+
+/* =========================
+   BOTÓN TOGGLE (uno solo, rota)
+========================= */
+.sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+  background: var(--sb-hover);
+}
+
+.toggle-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.35s var(--sb-transition);
+}
+
+/* rota 180° al colapsar, sin intercambiar imágenes -> sin saltos */
+.sidebar.sidebar-collapsed .toggle-icon {
+  transform: rotate(180deg);
+}
+
+/* en colapsado, centramos el header y el logo se comprime */
+.sidebar.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+  gap: 0;
+}
+
+.sidebar.sidebar-collapsed .sidebar-logo-wrap {
+  width: 0;
+  opacity: 0;
+  margin-right: 0;
+  transition: width 0.3s var(--sb-transition), opacity 0.2s ease;
+}
+
+.sidebar:not(.sidebar-collapsed) .sidebar-logo-wrap {
+  width: auto;
+  opacity: 1;
+}
+
+/* =========================
+   MENÚ
+========================= */
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-item {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--sb-text);
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: var(--sb-hover);
+  color: #fff;
+}
+
+.sidebar-link.active {
+  background: var(--sb-active);
+  color: #fff;
+}
+
+/* Ícono con ancho FIJO -> nunca se mueve, sea cual sea el estado */
+.sidebar-icon-wrap {
+  width: var(--sb-width-closed);
+  min-width: var(--sb-width-closed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Texto: fade + slide, sin afectar el ícono */
+.sidebar-text {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.25s ease 0.05s, transform 0.25s ease 0.05s;
+}
+
+/* =========================
+   ESTADO COLAPSADO: texto oculto
+========================= */
+.sidebar.sidebar-collapsed .sidebar-text {
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.sidebar.sidebar-collapsed .sidebar-icon-wrap {
+  width: 100%;
+}
+
+/* =========================
+   APARICIÓN PROGRESIVA (stagger) al abrir
+========================= */
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(1)  { transition-delay: 0.02s; }
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(2)  { transition-delay: 0.05s; }
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(3)  { transition-delay: 0.08s; }
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(4)  { transition-delay: 0.11s; }
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(5)  { transition-delay: 0.14s; }
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(6)  { transition-delay: 0.17s; }
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(7)  { transition-delay: 0.20s; }
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(8)  { transition-delay: 0.23s; }
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(9)  { transition-delay: 0.26s; }
+.sidebar:not(.sidebar-collapsed) .sidebar-item:nth-child(10) { transition-delay: 0.29s; }
+
+/* al colapsar, todo se contrae junto (sin delay) para que se sienta sólido */
+.sidebar.sidebar-collapsed .sidebar-item {
+  transition-delay: 0s;
+}
